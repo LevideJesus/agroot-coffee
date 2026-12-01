@@ -1,3 +1,5 @@
+using Agroot.Api.Data;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connection = builder.Configuration.GetConnectionString("DefaultConnection") ?? 
+    throw new InvalidOperationException("Connection string 'DefaultConnection' not found");
+var serverVersion = new MySqlServerVersion(new Version(8, 4, 0));
+
+builder.Services.AddDbContext<AgrootDbContext>(options => options.UseMySql(connection, serverVersion));
 
 var app = builder.Build();
 
