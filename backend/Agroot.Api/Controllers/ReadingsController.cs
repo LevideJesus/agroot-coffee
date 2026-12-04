@@ -1,6 +1,7 @@
 using Agroot.Api.Models;
 using Microsoft.AspNetCore.Mvc;
-
+using Agroot.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Agroot.Api.Controllers
 {
@@ -8,20 +9,26 @@ namespace Agroot.Api.Controllers
     [Route("api/[controller]")]
     public class ReadingsController : ControllerBase
     {
-        private static readonly List<Reading> _readings = new();
+        private readonly AgrootDbContext _context;
+
+        public ReadingsController(AgrootDbContext context)
+        {
+            _context = context;
+        }
 
         [HttpGet]
 
-        public ActionResult<IEnumerable<Reading>> GetReadings()
+        public async Task<ActionResult<IEnumerable<Reading>>> GetReadings()
         {
-            return Ok(_readings);
+            var reading = await _context.Readings.ToListAsync();
+            return Ok(reading);
         }
 
         [HttpGet("{id:int}")]
 
-        public ActionResult<Reading> GetReadingById(int id)
+        public async Task<ActionResult<Reading>> GetReadingById(int id)
         {
-            var reading = _readings.FirstOrDefault(r => r.Id == id);
+            var reading = await _context.Readings.FindAsync(id);
 
             if (reading is null)
             {
@@ -33,14 +40,10 @@ namespace Agroot.Api.Controllers
 
         [HttpPost]
 
-        public ActionResult<Reading> CreateReading([FromBody] Reading reading)
+        public async Task<ActionResult<Reading>> CreateReading([FromBody] Reading reading)
         {
-            lock (_readings)
-            {
-                reading.Id = _readings.Count + 1;
-
-                _readings.Add(reading);
-            }
+            _context.Readings.Add(reading);
+            await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetReadingById), new { id = reading.Id }, reading);
         }
