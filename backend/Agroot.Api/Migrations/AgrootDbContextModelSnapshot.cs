@@ -38,7 +38,8 @@ namespace Agroot.Api.Migrations
 
                     b.Property<string>("DeviceId")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.Property<double>("PlantSignalMv")
                         .HasColumnType("double");

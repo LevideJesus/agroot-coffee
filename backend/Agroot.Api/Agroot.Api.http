@@ -53,3 +53,16 @@ Content-Type: application/json
     "soilMoisture": 42,
     "plantSignalMv": 12.8
 }
+
+### POST over 50 chartacters / Expected: 400
+POST {{baseUrl}}/api/readings
+Content-Type: application/json
+
+{
+    "deviceId": "esp31lalalallalalalallalalalldldkdlakdldkldkdlalakdlakdlad",
+    "airTemp": 24.5,
+    "airHumidity": 65.0,
+    "soilTemp": 21.2,
+    "soilMoisture": 42,
+    "plantSignalMv": 12.8
+}

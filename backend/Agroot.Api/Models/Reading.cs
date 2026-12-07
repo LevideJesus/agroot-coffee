@@ -1,9 +1,12 @@
-﻿namespace Agroot.Api.Models;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Agroot.Api.Models;
 
 public class Reading
 {
     public int Id { get; set; }
     
+    [MaxLength(50)]
     public required string DeviceId { get; set; }
 
     public DateTimeOffset Timestamp { get; set; } = DateTimeOffset.UtcNow;
