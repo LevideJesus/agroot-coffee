@@ -66,3 +66,46 @@ Content-Type: application/json
     "soilMoisture": 42,
     "plantSignalMv": 12.8
 }
+
+
+### POST a different airTemp / Expected: frost
+POST {{baseUrl}}/api/readings
+Content-Type: application/json
+
+{
+    "deviceId": "esp31",
+    "airTemp": 2.0,
+    "airHumidity": 65.0,
+    "soilTemp": 21.2,
+    "soilMoisture": 42,
+    "plantSignalMv": 12.8
+}
+
+
+### POST a different airTemp / Expected: heat
+POST {{baseUrl}}/api/readings
+Content-Type: application/json
+
+{
+    "deviceId": "esp31",
+    "airTemp": 30.0,
+    "airHumidity": 65.0,
+    "soilTemp": 21.2,
+    "soilMoisture": 42,
+    "plantSignalMv": 12.8
+}
+
+
+
+### POST a different soilMoisture / Expected: dry
+POST {{baseUrl}}/api/readings
+Content-Type: application/json
+
+{
+    "deviceId": "esp31",
+    "airTemp": 24.5,
+    "airHumidity": 65.0,
+    "soilTemp": 21.2,
+    "soilMoisture": 20,
+    "plantSignalMv": 12.8
+}
