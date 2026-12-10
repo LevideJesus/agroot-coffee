@@ -1,6 +1,7 @@
 using Agroot.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using Agroot.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ var connection = builder.Configuration.GetConnectionString("DefaultConnection") 
 var serverVersion = new MySqlServerVersion(new Version(8, 4, 0));
 
 builder.Services.AddDbContext<AgrootDbContext>(options => options.UseMySql(connection, serverVersion));
+
+builder.Services.AddScoped<AlertService>();
 
 var app = builder.Build();
 

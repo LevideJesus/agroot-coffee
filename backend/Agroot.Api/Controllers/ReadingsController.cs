@@ -2,6 +2,7 @@ using Agroot.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Agroot.Api.Data;
 using Microsoft.EntityFrameworkCore;
+using Agroot.Api.Services;
 
 namespace Agroot.Api.Controllers
 {
@@ -10,10 +11,14 @@ namespace Agroot.Api.Controllers
     public class ReadingsController : ControllerBase
     {
         private readonly AgrootDbContext _context;
+        private readonly AlertService _alertService;
+        private readonly ILogger<ReadingsController> _logger;
 
-        public ReadingsController(AgrootDbContext context)
+        public ReadingsController(AgrootDbContext context, AlertService alertService, ILogger<ReadingsController> logger)
         {
             _context = context;
+            _alertService = alertService;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -44,6 +49,13 @@ namespace Agroot.Api.Controllers
         {
             _context.Readings.Add(reading);
             await _context.SaveChangesAsync();
+
+            var alerts = _alertService.CheckAlerts(reading);
+
+            foreach (var alertCheck in alerts)
+            {
+                _logger.LogWarning("Device {DeviceId}: {Alert}", reading.DeviceId, alertCheck);
+            }
 
             return CreatedAtAction(nameof(GetReadingById), new { id = reading.Id }, reading);
         }
