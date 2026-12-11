@@ -22,6 +22,32 @@ namespace Agroot.Api.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("Agroot.Api.Models.Alert", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("ReadingId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReadingId");
+
+                    b.ToTable("Alerts");
+                });
+
             modelBuilder.Entity("Agroot.Api.Models.Reading", b =>
                 {
                     b.Property<int>("Id")
@@ -56,6 +82,17 @@ namespace Agroot.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Readings");
+                });
+
+            modelBuilder.Entity("Agroot.Api.Models.Alert", b =>
+                {
+                    b.HasOne("Agroot.Api.Models.Reading", "Reading")
+                        .WithMany()
+                        .HasForeignKey("ReadingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reading");
                 });
 #pragma warning restore 612, 618
         }

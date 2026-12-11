@@ -12,4 +12,6 @@ public class AgrootDbContext : DbContext
     }
 
     public DbSet<Reading> Readings => Set<Reading>();
+    
+    public DbSet<Alert> Alerts => Set<Alert>();
 }
