@@ -55,7 +55,14 @@ namespace Agroot.Api.Controllers
             foreach (var alertCheck in alerts)
             {
                 _logger.LogWarning("Device {DeviceId}: {Alert}", reading.DeviceId, alertCheck);
+
+                var newAlert = new Alert { ReadingId = reading.Id, Message = alertCheck };
+
+                _context.Alerts.Add(newAlert);
             }
+
+            await _context.SaveChangesAsync();
+
 
             return CreatedAtAction(nameof(GetReadingById), new { id = reading.Id }, reading);
         }
