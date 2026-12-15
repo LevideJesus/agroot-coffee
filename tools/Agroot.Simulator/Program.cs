@@ -1,5 +1,8 @@
 ﻿using System.Net.Http.Json;
 
+var mode = args.Length > 0 ? args[0] : "normal";
+Console.WriteLine($"Mode: {mode}");
+
 var client = new HttpClient();
 client.BaseAddress = new Uri("http://localhost:5136/");
 
@@ -10,11 +13,18 @@ while (true)
     var reading = new
     {
         deviceId = "sim-01",
-        airTemp  = Math.Round(18 + Random.Shared.NextDouble() * (24 - 18), 1),
-        airHumidity = Math.Round(50 + Random.Shared.NextDouble() * (80 - 50), 1),
-        soilTemp = Math.Round(16 + Random.Shared.NextDouble() * (24 - 16), 1),
-        soilMoisture = Random.Shared.Next(30, 70 + 1),
-        plantSignalMv = Math.Round(5 + Random.Shared.NextDouble() * (20 - 5), 1),
+        airTemp = mode switch
+        {
+            "frost" => RandomDouble(0, 4),
+            "heat" => RandomDouble(28, 35),
+            _ => RandomDouble(18, 24)
+        },
+        airHumidity = RandomDouble(50, 80),
+        soilTemp = RandomDouble(16, 24),
+        soilMoisture = mode == "dry"
+            ? Random.Shared.Next(10, 29 + 1)
+            : Random.Shared.Next(30, 70 + 1),
+        plantSignalMv = RandomDouble(5, 20),
     };
 
     var response = await client.PostAsJsonAsync("api/readings", reading);
@@ -24,3 +34,5 @@ while (true)
     Console.WriteLine($"#{counter} Status: {response.StatusCode}");
     await Task.Delay(5000);
 }
+
+double RandomDouble(double min, double max) => Math.Round(min + Random.Shared.NextDouble() * (max - min), 1);
