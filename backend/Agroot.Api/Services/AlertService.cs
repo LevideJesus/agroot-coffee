@@ -15,13 +15,12 @@ public class AlertService
         var alerts = new List<string>();
 
         if (reading.AirTemp <= FrostLimit)
-            alerts.Add($"Frost: {reading.AirTemp}");
+            alerts.Add(FormattableString.Invariant($"Frost risk: {reading.AirTemp} °C"));
         if (reading.AirTemp >= HeatLimit)
-            alerts.Add($"Heat: {reading.AirTemp}");
+            alerts.Add(FormattableString.Invariant($"Heat stress: {reading.AirTemp} °C"));
         if (reading.SoilMoisture < DrySoilLimit)
-            alerts.Add($"Dry Soil: {reading.SoilMoisture}");
+            alerts.Add(FormattableString.Invariant($"Dry soil: {reading.SoilMoisture} %"));
 
         return alerts;
-
     }
 }
