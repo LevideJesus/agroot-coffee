@@ -19,6 +19,8 @@ builder.Services.AddDbContext<AgrootDbContext>(options => options.UseMySql(conne
 
 builder.Services.AddScoped<AlertService>();
 
+builder.Services.AddScoped<INotificationSender, ConsoleNotificationSender>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

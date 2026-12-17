@@ -13,12 +13,15 @@ namespace Agroot.Api.Controllers
         private readonly AgrootDbContext _context;
         private readonly AlertService _alertService;
         private readonly ILogger<ReadingsController> _logger;
+        private readonly INotificationSender _notificationSender;
 
-        public ReadingsController(AgrootDbContext context, AlertService alertService, ILogger<ReadingsController> logger)
+        public ReadingsController(AgrootDbContext context, AlertService alertService, ILogger<ReadingsController> logger, INotificationSender notificationSender)
         {
             _context = context;
             _alertService = alertService;
             _logger = logger;
+            _notificationSender = notificationSender;
+
         }
 
         [HttpGet]
@@ -62,6 +65,11 @@ namespace Agroot.Api.Controllers
             }
 
             await _context.SaveChangesAsync();
+
+            foreach (var alertCheck in alerts)
+            {
+                await _notificationSender.SendNotificationAsync($"Device {reading.DeviceId}: {alertCheck}");
+            }
 
 
             return CreatedAtAction(nameof(GetReadingById), new { id = reading.Id }, reading);
