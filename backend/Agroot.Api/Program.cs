@@ -19,7 +19,7 @@ builder.Services.AddDbContext<AgrootDbContext>(options => options.UseMySql(conne
 
 builder.Services.AddScoped<AlertService>();
 
-builder.Services.AddScoped<INotificationSender, ConsoleNotificationSender>();
+builder.Services.AddHttpClient<INotificationSender, TelegramNotificationSender>();
 
 var app = builder.Build();
 
