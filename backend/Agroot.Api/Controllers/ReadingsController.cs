@@ -66,12 +66,19 @@ namespace Agroot.Api.Controllers
 
             await _context.SaveChangesAsync();
 
+           
             foreach (var alertCheck in alerts)
             {
-                await _notificationSender.SendNotificationAsync($"Device {reading.DeviceId}: {alertCheck}");
+                try
+                {
+                   await _notificationSender.SendNotificationAsync($"Device {reading.DeviceId}: {alertCheck}"); 
+                }
+                catch(HttpRequestException ex)
+                {
+                    _logger.LogError(ex, "Could not send alert for device {DeviceId}", reading.DeviceId);
+                }
             }
-
-
+            
             return CreatedAtAction(nameof(GetReadingById), new { id = reading.Id }, reading);
         }
     }
