@@ -109,3 +109,8 @@ Content-Type: application/json
     "soilMoisture": 20,
     "plantSignalMv": 12.8
 }
+
+### GET latest alerts / Expected: 200 + newest first
+
+GET {{baseUrl}}/api/alerts
+Accept: application/json
